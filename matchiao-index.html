@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matchiao — Authentic Matcha Premium, BSD</title>
+  <meta name="description" content="Matchiao adalah kafe matcha premium authentic di BSD, Tangerang Selatan. Temukan cita rasa matcha klasik Jepang yang sesungguhnya." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0A0A08;
+      --void:    #111110;
+      --carbon:  #1A1A18;
+      --iron:    #2A2A28;
+      --ash:     #4A4A47;
+      --smoke:   #7A7A77;
+      --mist:    #B8B8B4;
+      --cream:   #EDE8DF;
+      --gold:    #C9A84C;
+      --gold-lt: #E8C97A;
+      --gold-dk: #8A6B2A;
+      --matcha:  #5A7A3A;
+      --matcha-lt: #7FA85A;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-jp: 'Noto Serif JP', serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --nav-h: 72px;
+      --max-w: 1200px;
+      --pad: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Utilities ── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); }
+    .gold { color: var(--gold); }
+    .serif { font-family: var(--font-display); }
+
+    /* ── Gold divider ── */
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 var(--pad);
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    #nav.scrolled {
+      background: rgba(10,10,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--gold-lt);
+    }
+    .nav-logo span {
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.7;
+      font-size: 0.7em;
+      display: block;
+      letter-spacing: 0.3em;
+      font-weight: 300;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mist);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-cta {
+      padding: 0.5rem 1.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      border-radius: 2px;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.15em;
+      transition: background 0.2s, color 0.2s !important;
+    }
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--cream);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--void);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 1.5rem var(--pad);
+      z-index: 999;
+      flex-direction: column; gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mist);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: calc(var(--nav-h) + 2rem) var(--pad) 4rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 100%, rgba(90,122,58,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        var(--black);
+    }
+    .hero-noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-content { position: relative; text-align: center; max-width: 760px; }
+    .hero-kanji {
+      font-family: var(--font-jp);
+      font-size: clamp(4rem, 10vw, 7rem);
+      color: rgba(201,168,76,0.12);
+      position: absolute;
+      top: -2rem; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-lt); }
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      color: var(--smoke);
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+      max-width: 500px;
+      margin-left: auto; margin-right: auto;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      padding: 0.9rem 2.2rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-ghost {
+      padding: 0.9rem 2.2rem;
+      background: transparent;
+      color: var(--cream);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-lt); }
+    .hero-scroll {
+      margin-top: 4rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+    .hero-scroll span {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--ash);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 8rem var(--pad);
+      background: var(--void);
+    }
+    .about-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      aspect-ratio: 4/5;
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img-frame svg { width: 100%; height: 100%; }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      width: 140px; height: 140px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--black);
+    }
+    .about-badge-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      color: var(--smoke);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-pillars {
+      margin-top: 2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .pillar {
+      padding: 1.2rem;
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 2px;
+    }
+    .pillar-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .pillar h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--gold-lt);
+      margin-bottom: 0.3rem;
+    }
+    .pillar p { font-size: 0.8rem; color: var(--ash); margin: 0; line-height: 1.6; }
+
+    /* ── MENU ── */
+    #menu {
+      padding: 8rem var(--pad);
+      background: var(--black);
+    }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+    }
+    .section-header p {
+      color: var(--smoke); font-size: 0.9rem; margin-top: 0.75rem;
+      max-width: 480px; margin-left: auto; margin-right: auto;
+    }
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0; margin-bottom: 3rem;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+      width: fit-content;
+      margin-left: auto; margin-right: auto;
+    }
+    .menu-tab {
+      padding: 0.65rem 1.6rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--smoke);
+      transition: all 0.2s;
+      border-right: 1px solid rgba(201,168,76,0.2);
+    }
+    .menu-tab:last-child { border-right: none; }
+    .menu-tab.active {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 600;
+    }
+    .menu-tab:not(.active):hover { color: var(--gold-lt); }
+    .menu-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.08);
+    }
+    .menu-card {
+      background: var(--void);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+    .menu-card:hover { background: var(--carbon); }
+    .menu-card-tier {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      border-radius: 1px;
+    }
+    .menu-card-tier.sig { background: rgba(201,168,76,0.1); }
+    .menu-emoji { font-size: 2rem; margin-bottom: 1rem; }
+    .menu-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .menu-card p { font-size: 0.82rem; color: var(--ash); line-height: 1.7; }
+    .menu-card-footer {
+      margin-top: 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--gold-lt);
+    }
+    .menu-price small {
+      font-size: 0.7rem; color: var(--ash); font-family: var(--font-body);
+    }
+    .menu-order-btn {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      border-radius: 1px;
+      transition: all 0.2s;
+    }
+    .menu-order-btn:hover { background: var(--gold); color: var(--black); }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 8rem var(--pad);
+      background: var(--void);
+    }
+    .gallery-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 6px;
+    }
+    .gallery-item {
+      background: var(--carbon);
+      border-radius: 1px;
+      overflow: hidden;
+      aspect-ratio: unset;
+    }
+    .gallery-item svg { width: 100%; display: block; }
+    .g1 { grid-column: 1 / 6; grid-row: 1 / 3; }
+    .g2 { grid-column: 6 / 9; grid-row: 1 / 2; }
+    .g3 { grid-column: 9 / 13; grid-row: 1 / 2; }
+    .g4 { grid-column: 6 / 9; grid-row: 2 / 3; }
+    .g5 { grid-column: 9 / 13; grid-row: 2 / 3; }
+    .gallery-item svg { height: 100%; min-height: 180px; }
+
+    /* ── RESERVATION ── */
+    #reservation {
+      padding: 8rem var(--pad);
+      background: var(--carbon);
+      position: relative;
+      overflow: hidden;
+    }
+    .res-bg-accent {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .reservation-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .res-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--smoke);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 2px;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--void); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .res-note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--ash);
+      text-align: center;
+    }
+    .res-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 0;
+    }
+    .res-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .res-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--gold-lt);
+      margin-bottom: 0.5rem;
+    }
+    .res-success p { color: var(--smoke); }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 8rem var(--pad);
+      background: var(--black);
+    }
+    .contact-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+    .contact-info > p {
+      color: var(--smoke); font-size: 0.9rem; line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
+      font-size: 1.1rem;
+    }
+    .contact-detail h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .contact-detail p { font-size: 0.875rem; color: var(--mist); line-height: 1.6; }
+    .map-placeholder {
+      background: var(--void);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 2px;
+      height: 380px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+    }
+    .map-placeholder iframe {
+      width: 100%; height: 100%;
+      border: none; opacity: 0.85;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem var(--pad);
+      background: var(--void);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold-lt);
+    }
+    .footer-copy {
+      font-size: 0.75rem; color: var(--ash); text-align: center;
+    }
+    .footer-socials { display: flex; gap: 1rem; }
+    .footer-socials a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      color: var(--smoke);
+      transition: all 0.2s;
+    }
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── AI CHAT ── */
+    #ai-toggle {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 2000;
+      width: 60px; height: 60px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+    #ai-toggle:hover { transform: scale(1.07); background: var(--gold-lt); }
+    #ai-toggle .ai-badge {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--matcha);
+      color: white;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 5px;
+      border-radius: 8px;
+    }
+    #ai-panel {
+      position: fixed; bottom: 5.5rem; right: 2rem;
+      z-index: 1999;
+      width: 380px;
+      max-height: 580px;
+      background: var(--void);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 8px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #ai-panel.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .ai-header {
+      padding: 1rem 1.25rem;
+      background: var(--carbon);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .ai-avatar {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .ai-header-info h4 {
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--cream);
+    }
+    .ai-header-info p {
+      font-size: 0.72rem; color: var(--matcha-lt); line-height: 1;
+    }
+    .ai-close {
+      margin-left: auto;
+      background: none; border: none;
+      color: var(--smoke); cursor: pointer;
+      font-size: 1.1rem; padding: 4px;
+      transition: color 0.2s;
+    }
+    .ai-close:hover { color: var(--cream); }
+    .ai-messages {
+      flex: 1; overflow-y: auto;
+      padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .ai-messages::-webkit-scrollbar { width: 4px; }
+    .ai-messages::-webkit-scrollbar-track { background: transparent; }
+    .ai-messages::-webkit-scrollbar-thumb { background: var(--iron); border-radius: 2px; }
+    .msg {
+      max-width: 85%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    .msg.bot {
+      background: var(--carbon);
+      color: var(--cream);
+      border: 1px solid rgba(201,168,76,0.08);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+    .msg.user {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 500;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .msg.typing {
+      background: var(--carbon);
+      align-self: flex-start;
+      border: 1px solid rgba(201,168,76,0.08);
+      border-bottom-left-radius: 2px;
+      display: flex; gap: 4px; align-items: center;
+      padding: 0.75rem 1rem;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    .ai-quick-replies {
+      padding: 0 1.25rem 0.75rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .quick-reply {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 12px;
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .quick-reply:hover { background: rgba(201,168,76,0.1); }
+    .ai-input-row {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex; gap: 0.5rem; align-items: flex-end;
+    }
+    #ai-input {
+      flex: 1;
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 6px;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      padding: 0.6rem 0.9rem;
+      resize: none;
+      outline: none;
+      min-height: 40px;
+      max-height: 100px;
+      line-height: 1.5;
+    }
+    #ai-input:focus { border-color: rgba(201,168,76,0.4); }
+    #ai-input::placeholder { color: var(--ash); }
+    #ai-send {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      border: none; border-radius: 6px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--black);
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    #ai-send:hover { background: var(--gold-lt); }
+    #ai-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { max-width: 400px; margin: 0 auto; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .g1,.g2,.g3,.g4,.g5 { grid-column: auto; grid-row: auto; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .res-form-grid { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+      #ai-panel { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
+      #ai-toggle { bottom: 1.5rem; right: 1.5rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Matchiao home">
+      Matchiao
+      <span>抹茶 × BSD</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reservation">Reservasi</a></li>
+      <li><a href="#contact">Kontak</a></li>
+      <li><a href="#reservation" class="nav-cta">Book a Table</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Toggle menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu" role="menu">
+  <a href="#about" role="menuitem">Our Story</a>
+  <a href="#menu" role="menuitem">Menu</a>
+  <a href="#gallery" role="menuitem">Gallery</a>
+  <a href="#reservation" role="menuitem">Reservasi</a>
+  <a href="#contact" role="menuitem">Kontak</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero section">
+  <div class="hero-bg"></div>
+  <div class="hero-noise" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-kanji" aria-hidden="true">抹茶</div>
+    <p class="hero-eyebrow">BSD · Tangerang Selatan · Est. 2024</p>
+    <h1 class="hero-title">
+      The Art of<br /><em>Authentic Matcha</em>
+    </h1>
+    <p class="hero-subtitle">
+      Matchiao menghadirkan cita rasa matcha klasik Jepang yang sesungguhnya — 
+      dari daun teh premium Uji, diseduh dengan ritual yang tepat, untuk jiwa yang membutuhkan ketenangan.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Lihat Menu</a>
+      <a href="#reservation" class="btn-ghost">Reservasi Meja</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-frame">
+        <!-- Illustrated matcha scene -->
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="bowlGrad" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#3A5A2A"/>
+              <stop offset="100%" stop-color="#1A2A10"/>
+            </radialGradient>
+            <radialGradient id="matchaGrad" cx="50%" cy="30%" r="55%">
+              <stop offset="0%" stop-color="#6A9A4A"/>
+              <stop offset="70%" stop-color="#4A7A2A"/>
+              <stop offset="100%" stop-color="#2A5A1A"/>
+            </radialGradient>
+          </defs>
+          <!-- Background -->
+          <rect width="400" height="500" fill="#111110"/>
+          <!-- Subtle grid lines -->
+          <line x1="0" y1="166" x2="400" y2="166" stroke="#1E1E1C" stroke-width="1"/>
+          <line x1="0" y1="333" x2="400" y2="333" stroke="#1E1E1C" stroke-width="1"/>
+          <line x1="133" y1="0" x2="133" y2="500" stroke="#1E1E1C" stroke-width="1"/>
+          <line x1="267" y1="0" x2="267" y2="500" stroke="#1E1E1C" stroke-width="1"/>
+          <!-- Bamboo whisk (chasen) shadow -->
+          <ellipse cx="200" cy="200" rx="100" ry="15" fill="rgba(0,0,0,0.4)"/>
+          <!-- Bowl outer -->
+          <ellipse cx="200" cy="310" rx="130" ry="35" fill="#2A2A25"/>
+          <path d="M70 260 Q200 310 330 260 L310 380 Q200 420 90 380 Z" fill="#1E1E1A"/>
+          <path d="M70 260 Q200 290 330 260" fill="none" stroke="#3A3A35" stroke-width="2"/>
+          <!-- Bowl inner - matcha -->
+          <ellipse cx="200" cy="258" rx="118" ry="30" fill="url(#matchaGrad)"/>
+          <!-- Foam swirl -->
+          <ellipse cx="200" cy="255" rx="60" ry="15" fill="rgba(140,200,100,0.15)"/>
+          <path d="M150 252 Q180 248 200 254 Q220 260 250 252" fill="none" stroke="rgba(180,240,130,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M165 258 Q190 254 205 260 Q220 266 240 258" fill="none" stroke="rgba(180,240,130,0.2)" stroke-width="1" stroke-linecap="round"/>
+          <!-- Chasen (whisk) handle -->
+          <rect x="192" y="80" width="16" height="150" rx="6" fill="#C9A84C"/>
+          <!-- Chasen tines -->
+          <g stroke="#C9A84C" stroke-width="1.2" opacity="0.8">
+            <line x1="200" y1="210" x2="170" y2="240"/>
+            <line x1="200" y1="210" x2="175" y2="245"/>
+            <line x1="200" y1="210" x2="180" y2="248"/>
+            <line x1="200" y1="210" x2="185" y2="250"/>
+            <line x1="200" y1="210" x2="190" y2="252"/>
+            <line x1="200" y1="210" x2="195" y2="253"/>
+            <line x1="200" y1="210" x2="200" y2="253"/>
+            <line x1="200" y1="210" x2="205" y2="253"/>
+            <line x1="200" y1="210" x2="210" y2="252"/>
+            <line x1="200" y1="210" x2="215" y2="250"/>
+            <line x1="200" y1="210" x2="220" y2="248"/>
+            <line x1="200" y1="210" x2="225" y2="245"/>
+            <line x1="200" y1="210" x2="230" y2="240"/>
+          </g>
+          <!-- Chasen base band -->
+          <rect x="185" y="205" width="30" height="8" rx="3" fill="#8A6B2A"/>
+          <!-- Scatter matcha powder -->
+          <circle cx="120" cy="150" r="2" fill="rgba(90,120,60,0.6)"/>
+          <circle cx="280" cy="140" r="1.5" fill="rgba(90,120,60,0.5)"/>
+          <circle cx="155" cy="180" r="1" fill="rgba(90,120,60,0.4)"/>
+          <circle cx="255" cy="175" r="2.5" fill="rgba(90,120,60,0.5)"/>
+          <!-- Gold accent text -->
+          <text x="200" y="460" text-anchor="middle" font-family="serif" font-size="13" fill="rgba(201,168,76,0.4)" letter-spacing="6">抹茶</text>
+        </svg>
+      </div>
+      <div class="about-badge" aria-label="100% premium quality">
+        <span class="about-badge-num">100%</span>
+        <span class="about-badge-text">Premium<br/>Authentic</span>
+      </div>
+    </div>
+
+    <div class="about-text reveal" style="transition-delay: 0.15s;">
+      <p class="section-label">Our Story</p>
+      <h2 id="about-heading">
+        Lahir dari Cinta<br />terhadap <em class="gold">Matcha Sejati</em>
+      </h2>
+      <p>
+        Matchiao berdiri dari satu keyakinan sederhana: matcha yang baik tidak butuh pemanis yang berlebihan. 
+        Kami mengimpor langsung daun teh Uji pilihan dari prefektur Kyoto, diproses dengan metode tencha 
+        tradisional yang menjaga integritas klorofil dan L-theanine.
+      </p>
+      <p>
+        Berlokasi di jantung BSD City, Matchiao hadir sebagai sanctuary bagi mereka yang menghargai 
+        ketenangan, estetika, dan cita rasa yang jujur — jauh dari kebisingan tren minuman kekinian.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🍃</div>
+          <h4>Single Origin</h4>
+          <p>Matcha langsung dari kebun teh Uji, Kyoto</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⚗️</div>
+          <h4>No Compromise</h4>
+          <p>Tanpa pewarna, tanpa perisa buatan</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🎋</div>
+          <h4>Japanese Method</h4>
+          <p>Ritual penyeduhan autentik, bukan sekedar blender</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <h4>Ceremonial Grade</h4>
+          <p>Grade tertinggi untuk kenikmatan terbaik</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" aria-labelledby="menu-heading">
+  <div class="section-header reveal">
+    <p class="section-label">Menu Kami</p>
+    <h2 id="menu-heading" style="font-family: var(--font-display); font-size: clamp(2rem,4vw,3.2rem); font-weight:300;">Pilihan <em class="gold">Matcha</em></h2>
+    <div class="divider"></div>
+    <p>Setiap minuman dirancang untuk mengekspresikan karakter matcha yang berbeda</p>
+  </div>
+
+  <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+    <button class="menu-tab active" role="tab" aria-selected="true" data-cat="all">Semua</button>
+    <button class="menu-tab" role="tab" aria-selected="false" data-cat="classic">Classic</button>
+    <button class="menu-tab" role="tab" aria-selected="false" data-cat="modern">Modern</button>
+    <button class="menu-tab" role="tab" aria-selected="false" data-cat="food">Makanan</button>
+  </div>
+
+  <div class="menu-grid" id="menu-grid" role="list">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" aria-labelledby="gallery-heading">
+  <div class="section-header reveal">
+    <p class="section-label">Gallery</p>
+    <h2 id="gallery-heading" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;">Suasana <em class="gold">Matchiao</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid reveal" style="transition-delay:0.1s;" aria-label="Gallery foto kafe Matchiao">
+    <div class="gallery-item g1">
+      <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" aria-label="Interior kafe">
+        <rect width="400" height="480" fill="#1A1A18"/>
+        <rect x="0" y="0" width="400" height="240" fill="#141412"/>
+        <!-- Window light -->
+        <rect x="120" y="20" width="160" height="200" fill="rgba(201,168,76,0.04)"/>
+        <line x1="200" y1="20" x2="200" y2="220" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+        <line x1="120" y1="120" x2="280" y2="120" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+        <!-- Table -->
+        <rect x="80" y="280" width="240" height="8" rx="2" fill="#2A2A25"/>
+        <rect x="110" y="288" width="8" height="80" fill="#222220"/>
+        <rect x="282" y="288" width="8" height="80" fill="#222220"/>
+        <!-- Matcha cup on table -->
+        <ellipse cx="200" cy="275" rx="30" ry="8" fill="#2A4A1A"/>
+        <path d="M175 265 Q200 278 225 265 L222 295 Q200 308 178 295 Z" fill="#1E3A12"/>
+        <ellipse cx="200" cy="263" rx="27" ry="7" fill="#4A8A2A"/>
+        <!-- Plant -->
+        <rect x="310" y="320" width="6" height="100" fill="#1E1E1A"/>
+        <ellipse cx="313" cy="315" rx="18" ry="25" fill="#2A4A1A" opacity="0.8"/>
+        <ellipse cx="303" cy="325" rx="12" ry="18" fill="#1E3A12"/>
+        <!-- Gold text overlay -->
+        <text x="200" y="450" text-anchor="middle" font-family="serif" font-size="11" fill="rgba(201,168,76,0.35)" letter-spacing="5">MATCHIAO BSD</text>
+      </svg>
+    </div>
+    <div class="gallery-item g2">
+      <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-label="Matcha latte art">
+        <rect width="300" height="220" fill="#111110"/>
+        <ellipse cx="150" cy="100" rx="90" ry="25" fill="#3A2A1A"/>
+        <path d="M60 100 Q150 130 240 100 L230 170 Q150 200 70 170 Z" fill="#2A1E12"/>
+        <ellipse cx="150" cy="98" rx="82" ry="22" fill="#5A8A3A"/>
+        <!-- Latte art leaf -->
+        <path d="M110 90 Q150 80 190 90 Q170 95 150 92 Q130 90 110 90" fill="rgba(230,220,200,0.5)"/>
+        <path d="M130 96 Q150 91 170 96" fill="rgba(230,220,200,0.3)"/>
+        <ellipse cx="150" cy="94" rx="8" ry="5" fill="rgba(230,220,200,0.4)"/>
+        <!-- Saucer -->
+        <ellipse cx="150" cy="178" rx="100" ry="18" fill="#2A2A25"/>
+        <text x="150" y="210" text-anchor="middle" font-family="serif" font-size="9" fill="rgba(201,168,76,0.5)" letter-spacing="4">MATCHA LATTE</text>
+      </svg>
+    </div>
+    <div class="gallery-item g3">
+      <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-label="Matcha powder">
+        <rect width="300" height="220" fill="#0E0E0C"/>
+        <!-- Wooden spoon -->
+        <rect x="30" y="80" width="240" height="30" rx="15" fill="#5A4020" transform="rotate(-20 150 95)"/>
+        <ellipse cx="190" cy="70" rx="30" ry="20" fill="#6A5030" transform="rotate(-20 190 70)"/>
+        <!-- Matcha powder on spoon -->
+        <ellipse cx="190" cy="68" rx="22" ry="14" fill="#5A8A3A" transform="rotate(-20 190 68)" opacity="0.9"/>
+        <!-- Scattered powder -->
+        <circle cx="80" cy="140" r="3" fill="rgba(90,138,58,0.6)"/>
+        <circle cx="200" cy="150" r="2" fill="rgba(90,138,58,0.5)"/>
+        <circle cx="130" cy="165" r="4" fill="rgba(90,138,58,0.4)"/>
+        <circle cx="220" cy="130" r="2.5" fill="rgba(90,138,58,0.6)"/>
+        <circle cx="100" cy="120" r="1.5" fill="rgba(90,138,58,0.5)"/>
+        <text x="150" y="210" text-anchor="middle" font-family="serif" font-size="9" fill="rgba(201,168,76,0.4)" letter-spacing="4">CEREMONIAL GRADE</text>
+      </svg>
+    </div>
+    <div class="gallery-item g4">
+      <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-label="Daun matcha">
+        <rect width="300" height="220" fill="#0A120A"/>
+        <!-- Tea leaves -->
+        <ellipse cx="100" cy="110" rx="60" ry="25" fill="#2A4A1A" transform="rotate(-30 100 110)"/>
+        <line x1="60" y1="120" x2="140" y2="100" stroke="#1A3A0A" stroke-width="1.5"/>
+        <line x1="70" y1="115" x2="80" y2="100" stroke="#1A3A0A" stroke-width="1"/>
+        <line x1="90" y1="110" x2="100" y2="95" stroke="#1A3A0A" stroke-width="1"/>
+        <line x1="110" y1="107" x2="120" y2="93" stroke="#1A3A0A" stroke-width="1"/>
+        <ellipse cx="200" cy="120" rx="50" ry="20" fill="#3A5A2A" transform="rotate(15 200 120)"/>
+        <line x1="165" y1="118" x2="235" y2="122" stroke="#2A4A1A" stroke-width="1.5"/>
+        <ellipse cx="155" cy="160" rx="40" ry="16" fill="#1E3A0E" transform="rotate(-10 155 160)"/>
+        <text x="150" y="210" text-anchor="middle" font-family="serif" font-size="9" fill="rgba(90,138,58,0.6)" letter-spacing="4">UJI · KYOTO</text>
+      </svg>
+    </div>
+    <div class="gallery-item g5">
+      <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-label="Matcha cake slice">
+        <rect width="300" height="220" fill="#111110"/>
+        <!-- Plate -->
+        <ellipse cx="150" cy="175" rx="110" ry="25" fill="#1A1A18"/>
+        <ellipse cx="150" cy="170" rx="100" ry="22" fill="#222220"/>
+        <!-- Cake slice -->
+        <path d="M90 80 L150 80 L185 170 L55 170 Z" fill="#3A5A2A"/>
+        <path d="M90 80 L150 80 L150 170 L55 170 Z" fill="#4A7A3A"/>
+        <!-- Cream layers -->
+        <path d="M90 120 L150 120 L160 140 L80 140 Z" fill="rgba(240,235,220,0.85)"/>
+        <path d="M90 80 L150 80 L155 95 L85 95 Z" fill="rgba(240,235,220,0.9)"/>
+        <!-- Matcha dusting -->
+        <path d="M80 78 Q120 70 150 78" fill="none" stroke="rgba(90,138,58,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="72" r="2" fill="rgba(90,138,58,0.6)"/>
+        <circle cx="130" cy="68" r="1.5" fill="rgba(90,138,58,0.5)"/>
+        <text x="220" y="160" text-anchor="middle" font-family="serif" font-size="9" fill="rgba(201,168,76,0.4)" letter-spacing="3">ROLL CAKE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation" aria-labelledby="reservation-heading">
+  <div class="res-bg-accent" aria-hidden="true"></div>
+  <div class="reservation-inner">
+    <div class="section-header reveal" style="text-align:left; margin-bottom:0;">
+      <p class="section-label">Reservasi</p>
+      <h2 id="reservation-heading" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:300;text-align:left;">
+        Pesan <em class="gold">Meja Anda</em>
+      </h2>
+      <p style="color:var(--smoke);font-size:0.9rem;margin-top:0.75rem;max-width:500px;">
+        Nikmati pengalaman matcha terbaik di suasana yang tenang. Kami merekomendasikan reservasi untuk kunjungan di akhir pekan.
+      </p>
+    </div>
+
+    <div id="res-form-container">
+      <form class="res-form-grid" id="res-form" novalidate aria-label="Formulir reservasi">
+        <div class="form-group reveal">
+          <label for="res-name">Nama Lengkap</label>
+          <input type="text" id="res-name" name="name" placeholder="Nama Anda" required autocomplete="name"/>
+        </div>
+        <div class="form-group reveal" style="transition-delay:0.05s;">
+          <label for="res-email">Email</label>
+          <input type="email" id="res-email" name="email" placeholder="email@anda.com" required autocomplete="email"/>
+        </div>
+        <div class="form-group reveal" style="transition-delay:0.1s;">
+          <label for="res-date">Tanggal</label>
+          <input type="date" id="res-date" name="date" required />
+        </div>
+        <div class="form-group reveal" style="transition-delay:0.15s;">
+          <label for="res-time">Waktu</label>
+          <select id="res-time" name="time" required>
+            <option value="">Pilih waktu</option>
+            <option>09:00 – Opening</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00 – Lunch</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00 – Afternoon Tea</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>19:00 – Dinner</option>
+            <option>20:00</option>
+          </select>
+        </div>
+        <div class="form-group reveal" style="transition-delay:0.2s;">
+          <label for="res-guests">Jumlah Tamu</label>
+          <select id="res-guests" name="guests" required>
+            <option value="">Pilih jumlah</option>
+            <option>1 orang</option>
+            <option>2 orang</option>
+            <option>3 orang</option>
+            <option>4 orang</option>
+            <option>5–6 orang</option>
+            <option>7–10 orang (private room)</option>
+          </select>
+        </div>
+        <div class="form-group reveal" style="transition-delay:0.25s;">
+          <label for="res-phone">No. HP</label>
+          <input type="tel" id="res-phone" name="phone" placeholder="08xx-xxxx-xxxx" autocomplete="tel"/>
+        </div>
+        <div class="form-group full reveal" style="transition-delay:0.3s;">
+          <label for="res-notes">Catatan Khusus (opsional)</label>
+          <textarea id="res-notes" name="notes" placeholder="Alergi, permintaan khusus, peringatan ulang tahun..."></textarea>
+        </div>
+        <div class="form-group full reveal" style="transition-delay:0.35s; align-items:center;">
+          <button type="submit" class="btn-primary" style="width:100%;font-size:0.85rem;padding:1rem;">
+            Konfirmasi Reservasi
+          </button>
+          <p class="res-note">Konfirmasi akan dikirim via email dalam 1×24 jam. Gratis batal hingga 2 jam sebelumnya.</p>
+        </div>
+      </form>
+    </div>
+
+    <div class="res-success" id="res-success" role="alert" aria-live="polite">
+      <div class="res-success-icon">🍵</div>
+      <h3>Reservasi Diterima!</h3>
+      <p>Terima kasih, <strong id="res-success-name"></strong>. Kami akan mengirimkan konfirmasi ke email Anda segera.<br/>Sampai jumpa di Matchiao!</p>
+      <button class="btn-ghost" style="margin-top:1.5rem;" id="res-reset">Buat Reservasi Baru</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p class="section-label">Temukan Kami</p>
+      <h2 id="contact-heading">Kunjungi <em class="gold">Matchiao</em></h2>
+      <p>Hadir di tengah hiruk-pikuk BSD, kami adalah oasis ketenangan yang menanti kehadiran Anda.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">📍</div>
+        <div class="contact-detail">
+          <h4>Lokasi</h4>
+          <p>Ruko Green Office Park 9, Blok A No. 12<br/>BSD City, Tangerang Selatan 15345</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">🕐</div>
+        <div class="contact-detail">
+          <h4>Jam Operasional</h4>
+          <p>Senin – Jumat: 09.00 – 21.00<br/>Sabtu – Minggu: 08.00 – 22.00</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">📞</div>
+        <div class="contact-detail">
+          <h4>Hubungi Kami</h4>
+          <p>+62 812 3456 7890<br/>hello@matchiao.id</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">📱</div>
+        <div class="contact-detail">
+          <h4>Media Sosial</h4>
+          <p>@matchiao.bsd (Instagram)<br/>@matchiao_bsd (TikTok)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.15s;">
+      <div class="map-placeholder" aria-label="Peta lokasi Matchiao BSD">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15865.789!2d106.6436!3d-6.3014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f9c0e7a3b00d%3A0x9a44b69e5a900a60!2sBSD%20City%2C%20Tangerang%20Selatan!5e0!3m2!1sid!2sid!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi Matchiao di BSD City, Tangerang Selatan"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-logo">Matchiao</div>
+    <div class="footer-copy">
+      <p>© 2024 Matchiao. All rights reserved.</p>
+      <p style="margin-top:0.25rem;font-size:0.7rem;color:var(--ash);">BSD City, Tangerang Selatan · Authentic Matcha Premium</p>
+    </div>
+    <div class="footer-socials" aria-label="Media sosial Matchiao">
+      <a href="#" aria-label="Instagram Matchiao">IG</a>
+      <a href="#" aria-label="TikTok Matchiao">TK</a>
+      <a href="#" aria-label="WhatsApp Matchiao">WA</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AI CONCIERGE -->
+<button id="ai-toggle" aria-label="Buka Matcha Concierge AI" aria-expanded="false">
+  🍵
+  <span class="ai-badge">AI</span>
+</button>
+
+<div id="ai-panel" role="dialog" aria-modal="true" aria-label="Matcha Concierge AI Chat" aria-hidden="true">
+  <div class="ai-header">
+    <div class="ai-avatar" aria-hidden="true">🍃</div>
+    <div class="ai-header-info">
+      <h4>Hana — Matcha Concierge</h4>
+      <p>● Online sekarang</p>
+    </div>
+    <button class="ai-close" id="ai-close" aria-label="Tutup chat">✕</button>
+  </div>
+  <div class="ai-messages" id="ai-messages" role="log" aria-live="polite" aria-relevant="additions">
+    <div class="msg bot">
+      Halo! Saya <strong>Hana</strong>, barista virtual Matchiao. 🍵<br/><br/>
+      Saya bisa bantu Anda menemukan minuman matcha yang tepat sesuai selera, 
+      jelaskan menu kami, atau bantu proses reservasi. Ada yang bisa saya bantu?
+    </div>
+  </div>
+  <div class="ai-quick-replies" id="quick-replies" aria-label="Pertanyaan cepat">
+    <button class="quick-reply" data-msg="Rekomendasikan minuman matcha untuk saya">🎯 Rekomendasikan menu</button>
+    <button class="quick-reply" data-msg="Apa perbedaan matcha grade kalian?">📊 Tentang grade matcha</button>
+    <button class="quick-reply" data-msg="Saya mau reservasi meja untuk 2 orang besok">📅 Reservasi meja</button>
+    <button class="quick-reply" data-msg="Di mana lokasi Matchiao dan jam bukanya?">📍 Lokasi & jam buka</button>
+  </div>
+  <div class="ai-input-row">
+    <textarea id="ai-input" placeholder="Tanya Hana tentang menu, matcha, atau reservasi..." rows="1" aria-label="Pesan untuk Hana"></textarea>
+    <button id="ai-send" aria-label="Kirim pesan">➤</button>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─── */
+const MENU_ITEMS = [
+  { cat:'classic', emoji:'🍵', name:'Matcha Chawan', desc:'Matcha ceremonial grade diseduh tradisional dengan chasen. Pahit, umami, murni.', price:'38k', tier:'Signature', sig:true },
+  { cat:'classic', emoji:'🥛', name:'Matcha Latte', desc:'Matcha premium dengan susu oat steamed. Creamy, smooth, dan seimbang sempurna.', price:'42k', tier:'Classic' },
+  { cat:'classic', emoji:'❄️', name:'Iced Matcha Latte', desc:'Versi dingin yang menyegarkan. Matcha over ice dengan susu segar berkualitas.', price:'40k', tier:'Classic' },
+  { cat:'modern', emoji:'🥛', name:'Matcha Hojicha Swirl', desc:'Perpaduan matcha dan hojicha dalam satu gelas. Manis, smoky, dan unik.', price:'46k', tier:'Signature', sig:true },
+  { cat:'modern', emoji:'🍵', name:'Matcha Yuzu Fizz', desc:'Matcha sparkling dengan perasan yuzu segar. Segar, citrusy, tak terduga.', price:'48k', tier:'Modern' },
+  { cat:'modern', emoji:'🥤', name:'Brown Sugar Matcha', desc:'Matcha dengan tiger sugar premium. Manis berlapis, hits tapi tetap otentik.', price:'44k', tier:'Modern' },
+  { cat:'food', emoji:'🍰', name:'Matcha Roll Cake', desc:'Bolu gulung matcha dengan krim Hokkaido. Lembut, tidak terlalu manis.', price:'32k', tier:'Pastry' },
+  { cat:'food', emoji:'🍮', name:'Matcha Nama Choco', desc:'Coklat nama Jepang dengan sentuhan matcha. Meleleh di mulut.', price:'28k', tier:'Pastry' },
+  { cat:'food', emoji:'🫐', name:'Matcha Scone Set', desc:'Scone matcha dengan clotted cream dan jam stroberi. Perfect afternoon tea.', price:'36k', tier:'Food' },
+];
+
+function renderMenu(cat) {
+  const grid = document.getElementById('menu-grid');
+  const items = cat === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.cat === cat);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card" role="listitem">
+      ${item.sig ? `<span class="menu-card-tier sig">Signature</span>` : `<span class="menu-card-tier">${item.tier}</span>`}
+      <div class="menu-emoji" aria-hidden="true">${item.emoji}</div>
+      <h3>${item.name}</h3>
+      <p>${item.desc}</p>
+      <div class="menu-card-footer">
+        <div class="menu-price">Rp ${item.price}<small>/pcs</small></div>
+        <button class="menu-order-btn" onclick="scrollToReservation()" aria-label="Pesan ${item.name}">Pesan →</button>
+      </div>
+    </div>
+  `).join('');
+}
+renderMenu('all');
+
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+    renderMenu(tab.dataset.cat);
+  });
+});
+
+function scrollToReservation() { document.getElementById('reservation').scrollIntoView({behavior:'smooth'}); }
+
+/* ─── NAV ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => { mobileMenu.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); });
+});
+
+/* ─── SCROLL REVEAL ─── */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ─── RESERVATION FORM ─── */
+const resForm = document.getElementById('res-form');
+const resSuccess = document.getElementById('res-success');
+const resSuccessName = document.getElementById('res-success-name');
+document.getElementById('res-date').min = new Date().toISOString().split('T')[0];
+
+resForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('res-name').value.trim();
+  const email = document.getElementById('res-email').value.trim();
+  const date = document.getElementById('res-date').value;
+  const time = document.getElementById('res-time').value;
+  const guests = document.getElementById('res-guests').value;
+  if (!name || !email || !date || !time || !guests) {
+    alert('Mohon lengkapi semua field yang wajib diisi.');
+    return;
+  }
+  resSuccessName.textContent = name;
+  resForm.style.display = 'none';
+  resSuccess.style.display = 'block';
+});
+document.getElementById('res-reset').addEventListener('click', () => {
+  resForm.reset();
+  resForm.style.display = 'grid';
+  resSuccess.style.display = 'none';
+});
+
+/* ─── AI CONCIERGE ─── */
+const aiToggle = document.getElementById('ai-toggle');
+const aiPanel = document.getElementById('ai-panel');
+const aiClose = document.getElementById('ai-close');
+const aiMessages = document.getElementById('ai-messages');
+const aiInput = document.getElementById('ai-input');
+const aiSend = document.getElementById('ai-send');
+const quickReplies = document.getElementById('quick-replies');
+
+let panelOpen = false;
+
+function togglePanel(open) {
+  panelOpen = open;
+  aiPanel.classList.toggle('open', open);
+  aiPanel.setAttribute('aria-hidden', !open);
+  aiToggle.setAttribute('aria-expanded', open);
+  if (open) { setTimeout(() => aiInput.focus(), 300); }
+}
+
+aiToggle.addEventListener('click', () => togglePanel(!panelOpen));
+aiClose.addEventListener('click', () => togglePanel(false));
+
+function appendMsg(text, role) {
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.innerHTML = text;
+  aiMessages.appendChild(div);
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+  return div;
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'msg typing';
+  div.id = 'typing-indicator';
+  div.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  aiMessages.appendChild(div);
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+async function sendMessage(userText) {
+  if (!userText.trim()) return;
+  quickReplies.style.display = 'none';
+  appendMsg(userText, 'user');
+  aiInput.value = '';
+  aiInput.style.height = 'auto';
+  aiSend.disabled = true;
+  showTyping();
+
+  const menuText = MENU_ITEMS.map(i => `- ${i.name} (${i.tier}, Rp ${i.price}): ${i.desc}`).join('\n');
+
+  const systemPrompt = `Kamu adalah Hana, barista virtual dan Matcha Concierge dari kafe Matchiao yang berlokasi di BSD City, Tangerang Selatan, Indonesia. Kamu ramah, hangat, berpengetahuan luas tentang matcha, dan membantu customer menemukan pengalaman matcha terbaik.
+
+INFORMASI MATCHIAO:
+- Nama kafe: Matchiao — Authentic Matcha Premium
+- Lokasi: Ruko Green Office Park 9, Blok A No. 12, BSD City, Tangerang Selatan 15345
+- Jam buka: Senin–Jumat 09.00–21.00 | Sabtu–Minggu 08.00–22.00
+- Kontak: +62 812 3456 7890 | hello@matchiao.id
+- Instagram: @matchiao.bsd | TikTok: @matchiao_bsd
+
+MENU TERSEDIA:
+${menuText}
+
+PANDUAN MENJAWAB:
+- Jawab dalam Bahasa Indonesia yang hangat dan natural
+- Jika ditanya rekomendasi, tanya dulu preferensi (suka manis/pahit, panas/dingin, pertama kali coba matcha atau tidak)
+- Jelaskan perbedaan grade matcha (ceremonial vs culinary) dengan mudah dipahami
+- Jika customer mau reservasi, arahkan ke form reservasi di website dengan kalimat: "Kamu bisa isi form reservasi langsung di halaman ini ya, atau hubungi kami via WhatsApp!"
+- Jaga karakter: hangat, edukatif tentang matcha, tidak pushy dalam berjualan
+- Maksimal 3 paragraf pendek per jawaban`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userText }]
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const text = data.content?.map(b => b.text || '').join('') || 'Maaf, saya tidak bisa menjawab saat ini. Silakan hubungi kami langsung di +62 812 3456 7890.';
+    appendMsg(text.replace(/\n/g, '<br/>'), 'bot');
+  } catch (err) {
+    removeTyping();
+    appendMsg('Maaf, terjadi gangguan koneksi. Silakan coba lagi atau hubungi kami langsung ya! 🙏', 'bot');
+  } finally {
+    aiSend.disabled = false;
+    aiInput.focus();
+  }
+}
+
+aiSend.addEventListener('click', () => sendMessage(aiInput.value));
+aiInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(aiInput.value); }
+});
+aiInput.addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+
+document.querySelectorAll('.quick-reply').forEach(btn => {
+  btn.addEventListener('click', () => sendMessage(btn.dataset.msg));
+});
+
+/* ─── Keyboard trap for AI panel ─── */
+aiPanel.addEventListener('keydown', e => {
+  if (e.key === 'Escape') togglePanel(false);
+});
+</script>
+</body>
+</html>
